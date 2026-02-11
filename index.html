@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitație V-Day - Alexandria</title>
+
+<!-- FONT OLD STANDARD TT -->
+<link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+        font-family: 'Old Standard TT', serif;
+        background: radial-gradient(circle at center, #2b0b24 0%, #070713 60%, #000 100%);
+        color:white;
+        overflow:hidden;
+    }
+
+    /* STELE */
+    #stars{position:fixed; width:100%; height:100%; z-index:-3;}
+
+    /* INIMIOARE CAZATOARE */
+    .heart{
+        position:fixed;
+        width:16px; height:16px;
+        background:red;
+        transform:rotate(45deg);
+        animation:fall linear infinite;
+        z-index:-1;
+        opacity:0.9;
+    }
+    .heart:before,.heart:after{
+        content:"";
+        position:absolute;
+        width:16px; height:16px;
+        background:red;
+        border-radius:50%;
+    }
+    .heart:before{top:-8px; left:0;}
+    .heart:after{left:8px; top:0;}
+
+    @keyframes fall{
+        0%{transform: translateY(-50px) rotate(45deg); opacity:0;}
+        10%{opacity:1;}
+        100%{transform: translateY(110vh) rotate(45deg); opacity:0;}
+    }
+
+    /* ZIAR */
+    .paper{
+        width:90%;
+        max-width:900px;
+        margin: 40px auto;
+        background:#fdf7ea;
+        color:#2a1a11;
+        padding:30px;
+        border-radius:10px;
+        box-shadow: 0 0 50px rgba(0,0,0,0.6);
+        border: 2px solid rgba(0,0,0,0.2);
+        position:relative;
+        overflow:hidden;
+    }
+    .paper::before{
+        content:"";
+        position:absolute;
+        inset:0;
+        background: linear-gradient(90deg, rgba(255,255,255,0.3), rgba(255,255,255,0));
+        opacity:0.2;
+        pointer-events:none;
+    }
+
+    .header{
+        text-align:center;
+        font-size:clamp(24px, 4vw, 40px);
+        margin-bottom:15px;
+        font-weight:700;
+    }
+
+    .subheader{
+        text-align:center;
+        font-weight:400;
+        font-size:16px;
+        margin-bottom:25px;
+        color:#5b3b2c;
+    }
+
+    .columns{
+        display:grid;
+        grid-template-columns: 1fr 1fr;
+        gap:20px;
+    }
+
+    .article{
+        background:#fff6e8;
+        padding:18px;
+        border-radius:10px;
+        border:1px solid rgba(0,0,0,0.1);
+        box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        position:relative;
+        overflow:hidden;
+    }
+
+    .article h2{
+        font-size:20px;
+        margin-bottom:10px;
+        font-weight:700;
+    }
+
+    .article p{
+        font-size:14px;
+        line-height:1.6;
+        color:#4d3326;
+    }
+
+    .btn{
+        display:inline-block;
+        padding:12px 22px;
+        border-radius:50px;
+        background:linear-gradient(45deg,#ff0055,#ff4b8b);
+        color:white;
+        border:none;
+        cursor:pointer;
+        font-weight:700;
+        margin:10px 5px 0 0;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover{
+        transform:translateY(-2px);
+        box-shadow:0 0 20px rgba(255,0,120,0.5);
+    }
+
+    .slide{display:none; animation:fadeIn 1s ease forwards;}
+    .slide.active{display:block;}
+
+    @keyframes fadeIn{
+        from{opacity:0; transform:translateY(20px);}
+        to{opacity:1; transform:translateY(0);}
+    }
+
+    @media (max-width: 700px){
+        .columns{grid-template-columns: 1fr;}
+        .paper{padding:20px;}
+    }
+
+    .footer{
+        text-align:center;
+        margin-top:20px;
+        font-size:14px;
+        color:#5b3b2c;
+    }
+
+    /* QR */
+    .qr{
+        text-align:center;
+        margin-top:20px;
+    }
+    .qr img{
+        width:180px;
+        height:180px;
+        border:3px solid #2a1a11;
+        background:white;
+        padding:8px;
+    }
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="paper">
+    <div class="header">📰 Ziarul Dragostei – Alexandria</div>
+    <div class="subheader">Ed. Specială de Valentine’s Day</div>
+
+    <!-- SLIDE 1 -->
+    <div class="slide active" id="slide1">
+        <div class="columns">
+            <div class="article">
+                <h2>Știri din inimă</h2>
+                <p>Dragă Adelina,  
+                în această ediție specială, ai fost invitată la o seară romantică în Alexandria.  
+                Te rog să alegi cum vrei să ne petrecem seara…</p>
+                <button class="btn" onclick="nextSlide()">Continuă</button>
+            </div>
+            <div class="article">
+                <h2>Headline</h2>
+                <p>Un bărbat îndrăgostit își face curaj și trimite această invitație.  
+                Este o seară doar pentru noi, cu lumină blândă și inimioare în aer.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="slide" id="slide2">
+        <div class="columns">
+            <div class="article">
+                <h2>INVITAȚIE LA CINĂ</h2>
+                <p>Te invit la o cină romantică în Alexandria.  
+                Alegerea este a ta — și orice alegi, eu sunt fericit.</p>
+
+                <div style="margin-top:15px;">
+                    <button class="btn" onclick="choose('fast')">Fast Food 🍔</button>
+                    <button class="btn" onclick="choose('lexi')">Lexi 🍽️</button>
+                    <button class="btn" onclick="choose('pizza')">Pizza 🍕</button>
+                </div>
+            </div>
+
+            <div class="article">
+                <h2>Opțiuni</h2>
+                <p>📌 Fast Food – rapid, distractiv și casual  
+                <br>📌 Lexi – elegant și romantic  
+                <br>📌 Pizza – cozy, relaxat, “doar noi”</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="slide" id="slide3">
+        <div class="columns">
+            <div class="article">
+                <h2>INVITAȚIE LA FILM</h2>
+                <p>Dacă vrei, după cină putem merge la <b>Cinema Alexandria</b> pentru un film romantic.</p>
+                <button class="btn" onclick="confirmFilm()">Vreau la film 🎬</button>
+                <button class="btn" onclick="skipFilm()">Mai târziu</button>
+            </div>
+
+            <div class="article">
+                <h2>Proiecții</h2>
+                <p>🎥 “La naiba cu Ziua Îndrăgostiților” – 19:00  
+                <br>🎥 “Autostrada crimei” – 21:30</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4 -->
+    <div class="slide" id="slide4">
+        <div class="article">
+            <h2>Confirmare</h2>
+            <p id="confirmText">Ești gata?</p>
+            <button class="btn" onclick="final()">Da ❤️</button>
+            <button class="btn" id="noBtn">Nu (sau…)</button>
+        </div>
+    </div>
+
+    <!-- SLIDE FINAL -->
+    <div class="slide" id="slide5">
+        <div class="article">
+            <h2>Final</h2>
+            <p id="finalMessage"></p>
+
+            <!-- QR -->
+            <div class="qr">
+                <p><b>Scanează QR-ul ca să vezi pozele noastre</b></p>
+                <img id="qr" src="" alt="QR Code">
+            </div>
+
+            <p class="footer">Te iubesc, Adelina. 💖</p>
+        </div>
+    </div>
+
+    <div class="footer">✨ Pagina de ziar romantică creată special pentru tine ✨</div>
+</div>
+
+<script>
+    // STELE
+    const canvas = document.getElementById("stars");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    let stars = [];
+    for(let i=0;i<150;i++){
+        stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.5});
+    }
+    function drawStars(){
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        stars.forEach(s=>{
+            ctx.beginPath();
+            ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+            ctx.fillStyle="white";
+            ctx.fill();
+        });
+        requestAnimationFrame(drawStars);
+    }
+    drawStars();
+
+    // INIMIOARE
+    function createHeart(){
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random()*100 + "vw";
+        heart.style.animationDuration = (Math.random()*4 + 3) + "s";
+        heart.style.opacity = Math.random();
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(), 7000);
+    }
+    setInterval(createHeart, 400);
+
+    // SLIDES
+    let current = 1;
+    function nextSlide(){
+        document.getElementById("slide"+current).classList.remove("active");
+        current++;
+        document.getElementById("slide"+current).classList.add("active");
+    }
+
+    let choice = "";
+    function choose(opt){
+        choice = opt;
+        nextSlide();
+    }
+
+    function confirmFilm(){
+        nextSlide();
+    }
+    function skipFilm(){
+        nextSlide();
+    }
+
+    // BUTON REFUZ CARE FUge
+    const noBtn = document.getElementById("noBtn");
+    noBtn.addEventListener("mouseover", function(){
+        const x = Math.random()*80 - 40;
+        const y = Math.random()*80 - 40;
+        this.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    function final(){
+        nextSlide();
+        let msg = "Tu ești raza mea de soare, picătura mea de bucurie și suportul vieții mele.\n";
+        msg += "Dragostea pentru tine este dincolo de cuvinte, infinită și fără măsură.\n\n";
+        msg += "Am ales " + (choice === "fast" ? "Fast Food" : choice === "lexi" ? "Lexi" : "Pizza") + " pentru cină, în Alexandria. 💖";
+        document.getElementById("finalMessage").innerText = msg;
+
+        // QR
+        const linkPoze = "https://photos.app.goo.gl/e5MAeX3TNTnjeGbP6";
+        document.getElementById("qr").src =
+            "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(linkPoze);
+    }
+</script>
+
+</body>
+</html>
